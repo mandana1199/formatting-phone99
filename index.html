@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formatting a phone</title>
+</head>
+<body>
+    <script>
+        function getPhoneNumber(){
+            let X;
+            //متغییر برای بررسی معتبر بودن ورودی
+            let isValid = false;
+            //تا زمانی که ورودی معتبر نباشد ادامه میابداین حلقه
+            while(!isValid){
+            X = prompt("please enter your phone number:");
+            //اگر کاربر دکمه کنسل را زد این اجرا شود
+            if(X === null){
+                alert("cancel operation");
+                return null;
+            }
+
+            X = X.trim();
+
+            if(X === ""){
+              alert("ورودی نمی تواند خالی باشد");
+              continue;
+            }
+            
+            //فقط عدد وارد شود
+            if(!/^\d+$/.test(X)){
+                alert("لطفاً فقط عدد وارد کنید");
+                continue;
+            }
+            if(X.length !== 11 ){
+                alert("شماره تلفن باید دقیقاً ۱۱ رقم باشد.");
+                continue;
+            }
+
+            // اگر از همه اعتبارسنجی ها بگذرد از حلقه خارج شود
+            isValid = true;
+
+            }
+           let formattedNumber = formatPhoneNumber(X);
+         //  نمایش نتیجه به کاربر
+         // و شروع آن با /n از سمت چپ
+           alert("شماره تلفن فرمت شده:\n"+formattedNumber);
+           //بازگرداندن نتیجه نهایی
+           return formattedNumber;   
+
+        }
+        //تابع برای فرمت کردن
+        function formatPhoneNumber(phonenumber){
+            if (phonenumber.length === 11 ){
+                let part1 = phonenumber.substring(0, 4);
+                let part2 = phonenumber.substring(4, 7);
+                let part3 = phonenumber.substring(7,11);
+                let formattetnumber = part1 + "-" + part2 + "-" + part3;
+                return  formattetnumber;
+
+            }
+
+            return phonenumber;
+        }
+
+        let result = getPhoneNumber();
+        console.log("صفحه نهایی:\n", result);
+
+        
+       
+    </script>
+</body>
+</html>
